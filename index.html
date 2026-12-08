@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyasa Aiyer — Computer Science Honours Student</title>
+  <meta
+    name="description"
+    content="Portfolio of Vyasa Aiyer, Computer Science Honours student at UKZN: applied machine learning, computer vision, NLP/LLM fine-tuning, audio classification, optimization, and embedded IoT."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <input type="checkbox" id="theme-toggle" class="sr-only-input" aria-label="Toggle dark appearance" />
+  <input type="checkbox" id="mobile-nav-toggle" class="sr-only-input" aria-label="Toggle navigation menu" />
+
+  <div class="site-shell">
+    <a class="skip-link" href="#overview">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#figures">Figures</a>
+          <a href="#background">Background</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-controls">
+          <a class="cv-link mono" href="cv/Vyasa_Aiyer_Curriculum_Vitae.pdf?v=3" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+          <label for="theme-toggle" class="theme-btn" title="Switch Light / Dark mode">
+            <span class="when-light">Dark</span>
+            <span class="when-dark">Light</span>
+          </label>
+          <label for="mobile-nav-toggle" class="menu-btn">Menu</label>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#work">Work</a>
+        <a href="#figures">Figures</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+        <a href="cv/Vyasa_Aiyer_Curriculum_Vitae.pdf?v=3" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF)</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- OVERVIEW -->
+      <section id="overview" class="hero-block">
+        <div class="section-grid">
+          <div class="section-body">
+            <h1 class="display-title">Vyasa Aiyer</h1>
+            <p class="subtitle">Computer Science Honours Student — University of KwaZulu-Natal (UKZN)</p>
+
+            <p class="lead-copy">
+              I focus on applied machine learning and hands-on engineering across computer vision, language model fine-tuning, audio classification, optimization, and embedded IoT. My academic and research work includes a BlazePose and OpenSim gait-analysis pipeline with live ESP32/IMU streaming, a QLoRA fine-tuned LLaMA-2 financial QA assistant, a PyTorch vehicle fault audio classifier, and deterministic ESP32 irrigation firmware.
+            </p>
+
+            <ul class="hero-links mono">
+              <li><a href="mailto:vyasa.aiyer@gmail.com">vyasa.aiyer@gmail.com</a></li>
+              <li><a href="https://github.com/VSPSFOUR" target="_blank" rel="noopener noreferrer">github.com/VSPSFOUR</a></li>
+              <li><a href="https://www.linkedin.com/in/vyasa-aiyer-488a93223/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="cv/Vyasa_Aiyer_Curriculum_Vitae.pdf?v=3" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="band">
+        <div class="section-grid">
+          <div class="section-rail">
+            <h2 class="rail-heading">Work</h2>
+            <p class="rail-note">10 systems built between 2024 and 2026 across vision, NLP, firmware, and optimization.</p>
+          </div>
+
+          <div class="section-body">
+            <div class="filter-wrap">
+              <input type="radio" name="work-filter" id="filter-all" class="sr-only-input" checked />
+              <input type="radio" name="work-filter" id="filter-cv" class="sr-only-input" />
+              <input type="radio" name="work-filter" id="filter-nlp" class="sr-only-input" />
+              <input type="radio" name="work-filter" id="filter-embedded" class="sr-only-input" />
+              <input type="radio" name="work-filter" id="filter-opt" class="sr-only-input" />
+
+              <div class="tab-strip" role="group" aria-label="Filter projects by engineering area">
+                <label for="filter-all" class="tab-item">All (10)</label>
+                <label for="filter-cv" class="tab-item">Vision &amp; Audio (3)</label>
+                <label for="filter-nlp" class="tab-item">LLMs &amp; NLP (3)</label>
+                <label for="filter-embedded" class="tab-item">Embedded &amp; C++ (3)</label>
+                <label for="filter-opt" class="tab-item">Optimization &amp; OWL (2)</label>
+              </div>
+
+              <div class="projects-list">
+                <!-- 1: COMP700 -->
+                <article class="project-entry featured-entry" data-cat="cv embedded">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">Biomechanical Computer Vision &amp; Gait Feedback Pipeline</h3>
+                      <p class="entry-role">Machine Learning Engineer · Pose Estimation &amp; Kinematics</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP700</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Constructed a 6-stage pipeline converting video footage via BlazePose 3D into 7 OpenSim-compatible joint-angle trajectories, scoring gait mechanics against a 440-stride ForceBody reference with Dynamic Time Warping in Gradio alongside a dual-ESP32/MPU6050 100&nbsp;Hz WebSocket-Three.js streaming rig. Pretrained a CNN-GRU autoencoder on 2,976 kinematic windows (validation MSE 0.2336 → 0.0323).
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">Val MSE 0.2336 → 0.0323 (2,976 windows) · Feasibility 12/16 (75.0%) vs 11/16 baseline · 100 Hz IMU</span>
+                    <span class="spec-stack mono">Python · PyTorch (CUDA) · MediaPipe BlazePose 3D · OpenSim · SciPy · DTW · FastAPI · ESP32 · Three.js</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Technical notes &amp; scope</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>Signal preprocessing:</strong> Two-pass BlazePose Heavy EMA cropping (FFmpeg CRF 16) resampled to 7×120 sagittal frame tensors plus tempo scalar.</li>
+                        <li><strong>Evaluation boundary:</strong> Fine-tuned classifier evaluated on an 81-clip rule-labelled feasibility set (65/16 random clip split, 12/16 vs. 11/16 majority baseline); DTW feedback reports per-joint mean absolute angular deviations.</li>
+                        <li><strong>Ownership:</strong> Built the vision/biomechanics software pipeline and sequence models; co-developed the early ESP32/MPU6050 IMU streaming prototype.</li>
+                      </ul>
+                      <a href="#figures" class="text-link mono">Inspect ROC, Autoencoder MSE &amp; DTW plots ↓</a>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 2: COMP301 -->
+                <article class="project-entry featured-entry" data-cat="nlp">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">
+                        <a href="https://huggingface.co/VSPS4/COMP301_LLAMA_FT" target="_blank" rel="noopener noreferrer">LLaMA-2-7B QLoRA Financial Advisory Assistant ↗</a>
+                      </h3>
+                      <p class="entry-role">LLM Engineer · Parameter-Efficient Fine-Tuning &amp; RAG Prompting</p>
+                    </div>
+                    <span class="entry-year mono">2024 · COMP301</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Built a model-agnostic 4-bit NormalFloat QLoRA training pipeline (PEFT, TRL SFTTrainer, BitsAndBytes; rank 64, alpha 16, 8-bit AdamW) and fine-tuned Llama-2-7b-chat-hf across 34,456 Finance-Alpaca pairs. Paired the adapter with an AWS Hugging Face <span class="code-span">EndpointHandler</span> injecting live equity pricing and scraped Yahoo Finance news into a ZAR Streamlit app.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">34,456 instruction pairs (50% split) · 4-bit NF4 LoRA · 58-ticker spaCy ORG map</span>
+                    <span class="spec-stack mono">Python · PyTorch · LLaMA-2-7B · PEFT / TRL · BitsAndBytes · spaCy · yfinance · BeautifulSoup4 · Streamlit</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Technical notes &amp; published artifacts</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>Inference grounding:</strong> Resolved 58 equity names via spaCy ORG NER, retried 5-day <span class="code-span">yfinance</span> market closes across trading holidays, and condensed scraped articles into an 8-sentence digest prior to generation.</li>
+                        <li><strong>Status:</strong> Live AWS endpoint scaled down post-evaluation to avoid idle GPU billing; model weights and application source remain public on <a href="https://huggingface.co/VSPS4/COMP301_LLAMA_FT" target="_blank" rel="noopener noreferrer" class="text-link">Hugging Face</a> and <a href="https://github.com/VSPSFOUR/COMP301-Assignment-Website" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 3: COMP717A -->
+                <article class="project-entry featured-entry" data-cat="embedded">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">
+                        <a href="https://github.com/VSPSFOUR/Precision-Agriculture-COMP717A" target="_blank" rel="noopener noreferrer">ESP32 Smart Garden &amp; Irrigation Controller ↗</a>
+                      </h3>
+                      <p class="entry-role">Embedded / IoT Engineer · Deterministic Firmware &amp; Hardware Bench</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP717A</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Engineered non-blocking, <span class="code-span">millis()</span>-scheduled C++ firmware on a dual-core ESP32 executing a 3-state finite state machine (<span class="code-span">IDLE / IRRIGATING / COOLDOWN</span>), 30%–70% moisture hysteresis, a 60&nbsp;s hard safety cutoff, persistent NVS configuration across power cycles, and a 5-endpoint HTTP REST dashboard with 15&nbsp;s Soft-AP failover.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">3-state FSM · 30%–70% hysteresis · 60 s failsafe cutoff · Physical ESP32 bench validated</span>
+                    <span class="spec-stack mono">C++ (Arduino Core) · Espressif ESP32 · NVS Flash · HTTP REST / PROGMEM · ADC1 · HTML/CSS/JS UI</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Hardware wiring &amp; firmware safeguards</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>Bench setup:</strong> Verified closed-loop FSM state transitions on a physical ESP32 Dev Module wired to a two-point calibrated resistive soil probe, CdS LDR, DHT11 sensor, status LEDs, and active buzzer, with pump relay actuation simulated in firmware.</li>
+                        <li><strong>RF &amp; RAM discipline:</strong> Pinned analog readings strictly to ADC1 to avoid Wi-Fi ADC2 contention and stored UI assets in flash (<span class="code-span">PROGMEM</span>). Source code in <a href="https://github.com/VSPSFOUR/Precision-Agriculture-COMP717A" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository ↗</a>.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 4: COMP702 -->
+                <article class="project-entry" data-cat="cv">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">
+                        <a href="https://github.com/KgFix/South-African-Bank-Notes-Recognition" target="_blank" rel="noopener noreferrer">South African Banknote Recognition System ↗</a>
+                      </h3>
+                      <p class="entry-role">Computer Vision Engineer · Classical Descriptor Pipeline</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP702</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    4-stage vision pipeline classifying all 5 Rand denominations (154 raw captures augmented 8× to 1,386 images) using CLAHE normalization, Otsu segmentation, and a 6,206-dimensional HOG, uniform LBP, and RGB descriptor with a 50% top-class rejection threshold.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">88.97% ± 12.10% 5-fold RBF-SVM · 87.38% ± 8.99% RF · 79.02% 5-NN baseline</span>
+                    <span class="spec-stack mono">Python · OpenCV · Scikit-Learn · HOG · Uniform LBP · CLAHE · Otsu Thresholding</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Validation note &amp; live rejection tests</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>Leakage disclosure:</strong> 5-fold CV is reported alongside the hold-out split because 8× geometric/photometric augmentation ran before train/test partitioning.</li>
+                        <li><strong>Threshold checks:</strong> Genuine R100 passed at 93.0% and an upside-down R200 at 65.5%; a Monopoly 50 note (29.5%) and foreign note (38.0%) were rejected under the 50% confidence gate.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 5: COMP703 Audio -->
+                <article class="project-entry" data-cat="cv">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">Vehicle Mechanical Fault Audio Classifier</h3>
+                      <p class="entry-role">Deep Learning Engineer · Acoustic Diagnostics</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP703</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Designed a 4-layer PyTorch Conv2D classifier operating over 64-bin stereo Mel-spectrograms with BatchNorm, SpecAugment frequency/time masking, OneCycleLR scheduling, and inverse-frequency weighted cross-entropy across 4 mechanical fault domains.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">0.8972 weighted F1 · 90.0% overall accuracy (n=277 stereo clips) · 0.94 engine-fault F1</span>
+                    <span class="spec-stack mono">Python · PyTorch · TorchAudio · Mel-Spectrograms · SpecAugment · OneCycleLR · Scikit-Learn</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Per-class test breakdown</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li>Engine accessory/lubrication faults: 0.94 F1 (n=148); Normal operation: 0.89 F1 (n=87); Brake faults: 0.78 F1 (n=21); Starting system: 0.73 F1 (n=21). <a href="#figures" class="text-link">See Figure 3.1 ↓</a></li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 6: COMP316 -->
+                <article class="project-entry" data-cat="nlp">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">
+                        <a href="https://github.com/VSPSFOUR/COMP316-NLP-Project" target="_blank" rel="noopener noreferrer">Clinical RoBERTa NER &amp; Graph TextRank Summarizer ↗</a>
+                      </h3>
+                      <p class="entry-role">NLP Engineer · Biomedical Extraction &amp; Summarization</p>
+                    </div>
+                    <span class="entry-year mono">2024 · COMP316</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Built a BRAT parser and overlap deduplicator across 200 MACCROBAT case reports to fine-tune a GPU-accelerated <span class="code-span">spaCy roberta-base</span> clinical NER pipeline (5 entity classes), paired with a training-free cosine-graph TextRank extractive summarizer linking Wikipedia glossary definitions.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">0.984 in-corpus NER F1 (13,261 entities) · 0.605 ROUGE-1 / 0.461 ROUGE-2 F1 (510 BBC)</span>
+                    <span class="spec-stack mono">Python · spaCy-Transformers · RoBERTa-Base · TextRank · NLTK · BeautifulSoup4</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Evaluation scope disclosure</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>NER dataset note:</strong> The 0.984 F1 score (98.31% precision, 98.51% recall; 13,063 matching spans) was measured in-corpus across the 200 MACCROBAT reports. TextRank (damping 0.85) was benchmarked on 510 BBC Business News summaries (0.735 mean cosine similarity).</li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 7: COMP703 isiZulu NER -->
+                <article class="project-entry" data-cat="nlp">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">Low-Resource isiZulu NER (Linear-Chain CRF vs. HMM)</h3>
+                      <p class="entry-role">NLP Sequence Modeling · MasakhaNER 2.0 Benchmark</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP703</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Compared a discriminative <span class="code-span">sklearn-crfsuite</span> Linear-Chain CRF using 11 morphological and ±1 context features against a generative 9-state <span class="code-span">hmmlearn</span> Categorical HMM across 5,848 training and 1,670 test sentences (26,086 tokens) in agglutinative isiZulu news text.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">CRF: 0.71 token macro F1 / 94.47% acc vs HMM: 0.17 macro F1 / 82.75% acc</span>
+                    <span class="spec-stack mono">Python · sklearn-crfsuite · hmmlearn · seqeval · Scikit-Learn</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Morphological findings</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li>The generative HMM collapsed onto the majority non-entity <span class="code-span">'O'</span> tag on OOV agglutinated stems (0.059 seqeval entity F1). Adding prefix/suffix signatures, hyphenation, and <span class="code-span">capitals_inside</span> raised CRF weighted token F1 to 0.94.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 8: COMP719 -->
+                <article class="project-entry" data-cat="opt">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">Constrained Lab Space Optimizer &amp; 50-City TSP Metaheuristics</h3>
+                      <p class="entry-role">Optimization Engineer · Pure Python OOP &amp; Local Search</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP719</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Built an OOP lab allocation solver (<span class="code-span">LabScheduler</span>, Binary Integer Programming &amp; Modified Hill Climber with chained swap/point mutations) reducing seat waste under capacity and software constraints, alongside a 5,000-iteration Tabu Search vs. Simulated Annealing 50-city TSP study.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">550 → 140 unused seats (10/10 runs, σ=0.0, 6.06 ms) · Tabu -22.92% TSP / SA 0.075 s</span>
+                    <span class="spec-stack mono">Python OOP · Binary Integer Programming · Modified Hill Climbing · Tabu Search · Simulated Annealing</span>
+                  </div>
+
+                  <details class="entry-notes">
+                    <summary>Runtime vs. solution quality trade-offs</summary>
+                    <div class="notes-body">
+                      <ul>
+                        <li><strong>TSP 50 cities:</strong> Aspiration-enabled Tabu Search reached the lowest tour cost (1239.13 best, 1243.83 mean vs. 1529.41 baseline), while Simulated Annealing executed 154× faster (0.075 s vs. 11.57 s). <a href="#figures" class="text-link">Inspect convergence charts ↓</a></li>
+                      </ul>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- 9: COMP720 -->
+                <article class="project-entry" data-cat="opt">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">Smart City OWL 2 Semantic Ontology &amp; HermiT Reasoner</h3>
+                      <p class="entry-role">Knowledge Engineer · Description Logic &amp; SPARQL</p>
+                    </div>
+                    <span class="entry-year mono">2026 · COMP720</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Authored a formal Description Logic OWL 2 knowledge base spanning Smart Transportation, Energy Grids, Water Management, and Healthcare over an IoT–Edge–Cloud stack, verified mathematically for consistency with HermiT 1.4.3 and queried via 32 SPARQL competency questions.
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">Consistent in 178 ms · 32/32 SPARQL queries passing · 68 classes · 38 properties · 186 axioms</span>
+                    <span class="spec-stack mono">OWL 2 (RDF/XML) · SPARQL · Description Logic · Protégé 5.5 · HermiT 1.4.3</span>
+                  </div>
+                </article>
+
+                <!-- 10: COMP315 -->
+                <article class="project-entry" data-cat="embedded">
+                  <header class="entry-head">
+                    <div>
+                      <h3 class="entry-title">C++17 / Qt 6.7 Quiz Engine &amp; Native Systems Archive</h3>
+                      <p class="entry-role">C++ Desktop Developer · Systems &amp; Relational Schema Work</p>
+                    </div>
+                    <span class="entry-year mono">2024 · COMP315</span>
+                  </header>
+
+                  <p class="entry-summary">
+                    Implemented a modular 4-class C++17 Qt Widgets desktop quiz engine using zero-dependency delimited parsing (<span class="code-span">strtok</span>), overloaded <span class="code-span">+</span> and <span class="code-span">&lt;&lt;</span> operators, and standalone MinGW 64-bit deployment across 120 questions (alongside earlier MySQL schema design and a Unity C# FPS prototype).
+                  </p>
+
+                  <div class="entry-spec">
+                    <span class="spec-results mono">Zero external parser deps · QStackedWidget state UI · Win64 standalone package</span>
+                    <span class="spec-stack mono">C++17 · Qt 6.7 / QSS · MinGW64 · SQL (MySQL) · C# (Unity 3D)</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIGURES -->
+      <section id="figures" class="band">
+        <div class="section-grid">
+          <div class="section-rail">
+            <h2 class="rail-heading">Figures</h2>
+            <p class="rail-note">Experimental plots, live classification frames, and evaluation tables. Click any plate to enlarge.</p>
+          </div>
+
+          <div class="section-body">
+            <div class="figures-shell">
+              <input type="radio" name="fig-tab" id="fig-tab-1" class="sr-only-input" checked />
+              <input type="radio" name="fig-tab" id="fig-tab-2" class="sr-only-input" />
+              <input type="radio" name="fig-tab" id="fig-tab-3" class="sr-only-input" />
+              <input type="radio" name="fig-tab" id="fig-tab-4" class="sr-only-input" />
+
+              <div class="tab-strip" role="group" aria-label="Select experimental figure group">
+                <label for="fig-tab-1" class="tab-item">Gait Biomechanics</label>
+                <label for="fig-tab-2" class="tab-item">SA Banknotes</label>
+                <label for="fig-tab-3" class="tab-item">Audio Fault CNN</label>
+                <label for="fig-tab-4" class="tab-item">Optimization &amp; NER</label>
+              </div>
+
+              <!-- Panel 1: COMP700 -->
+              <div class="fig-panel fig-panel-1">
+                <div class="plate-grid-2">
+                  <a href="#zoom-roc" class="plate">
+                    <img src="assets/comp700_eval_roc_cm.png" alt="COMP700 Confusion Matrix and ROC curve on 81-clip feasibility set" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 1.1</span> — Feasibility confusion matrix &amp; ROC (65/16 split)</span>
+                  </a>
+                  <a href="#zoom-dtw" class="plate">
+                    <img src="assets/comp700_dtw_deviations.png" alt="COMP700 7-joint DTW alignment plot against ForceBody reference" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 1.2</span> — 7-joint DTW trace vs. 440-stride ForceBody envelope</span>
+                  </a>
+                  <a href="#zoom-ae" class="plate">
+                    <img src="assets/comp700_autoencoder_mse.png" alt="COMP700 CNN-GRU Autoencoder training and validation MSE curves" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 1.3</span> — CNN-GRU autoencoder MSE (0.2336 → 0.0323)</span>
+                  </a>
+                  <a href="#zoom-bars" class="plate">
+                    <img src="assets/comp700_joint_bars.png" alt="COMP700 Per-joint mean absolute angular error bars" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 1.4</span> — Per-joint mean absolute angular deviation</span>
+                  </a>
+                </div>
+
+                <details class="entry-notes" style="margin-top: 1.25rem;">
+                  <summary>Sample 7-joint DTW feedback readout</summary>
+                  <div class="notes-body">
+                    <div class="table-wrap">
+                      <table class="spec-table">
+                        <thead>
+                          <tr><th>OpenSim Joint</th><th>Observation</th><th>Mean Abs Error</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>Trunk Lean</td><td>Within ForceBody reference envelope</td><td class="mono">3.6°</td></tr>
+                          <tr><td>Left / Right Hip</td><td>Within ForceBody reference envelope</td><td class="mono">7.4° / 9.1°</td></tr>
+                          <tr><td>Left / Right Knee</td><td>Elevated flex variance on right knee</td><td class="mono">8.5° / 13.7°</td></tr>
+                          <tr><td>Left / Right Ankle</td><td>Within ForceBody reference envelope</td><td class="mono">5.0° / 6.7°</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Panel 2: COMP702 -->
+              <div class="fig-panel fig-panel-2">
+                <div class="plate-grid-4">
+                  <a href="#zoom-genuine" class="plate">
+                    <img src="assets/comp702_live_genuine.png" alt="Live camera inference classifying Genuine R100 at 93.0% confidence" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.1</span> — Genuine R100 (93.0%, accepted)</span>
+                  </a>
+                  <a href="#zoom-rotated" class="plate">
+                    <img src="assets/comp702_live_rotated.png" alt="Upside-down R200 banknote classified correctly at 65.5% confidence" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.2</span> — Inverted R200 (65.5%, accepted)</span>
+                  </a>
+                  <a href="#zoom-monopoly" class="plate">
+                    <img src="assets/comp702_live_monopoly.png" alt="Monopoly 50 play note rejected below 50% threshold at 29.5%" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.3</span> — Monopoly 50 (29.5%, rejected)</span>
+                  </a>
+                  <a href="#zoom-fake" class="plate">
+                    <img src="assets/comp702_live_fake.png" alt="Foreign note rejected below 50% confidence threshold at 38.0%" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.4</span> — Foreign note (38.0%, rejected)</span>
+                  </a>
+                </div>
+                <div class="plate-grid-2" style="margin-top: 1rem;">
+                  <a href="#zoom-prep" class="plate">
+                    <img src="assets/comp702_preprocess.png" alt="R10 preprocessing stages: Original, Grayscale, CLAHE, Gaussian Blur" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.5</span> — 4-stage illumination &amp; CLAHE normalization</span>
+                  </a>
+                  <a href="#zoom-seg" class="plate">
+                    <img src="assets/comp702_segmentation.png" alt="Otsu versus Canny segmentation mask ablation" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 2.6</span> — Otsu thresholding vs. Canny edge segmentation</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Panel 3: COMP703 -->
+              <div class="fig-panel fig-panel-3">
+                <a href="#zoom-spec" class="plate plate-wide">
+                  <img src="assets/comp703_spectrogram.png" alt="COMP703 64-bin stereo Mel-spectrogram input sample" loading="lazy" />
+                  <span class="plate-cap"><span class="mono">Fig. 3.1</span> — 64-bin stereo Mel-spectrogram tensor fed to the 4-layer Conv2D classifier</span>
+                </a>
+                <div class="table-wrap" style="margin-top: 1rem;">
+                  <table class="spec-table">
+                    <thead>
+                      <tr><th>Fault Domain (Test Set)</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Engine Accessory / Lubrication Faults</td><td class="mono">0.93</td><td class="mono">0.95</td><td class="mono">0.94</td><td class="mono">148</td></tr>
+                      <tr><td>Normal Operation</td><td class="mono">0.87</td><td class="mono">0.92</td><td class="mono">0.89</td><td class="mono">87</td></tr>
+                      <tr><td>Brake System Faults</td><td class="mono">0.93</td><td class="mono">0.67</td><td class="mono">0.78</td><td class="mono">21</td></tr>
+                      <tr><td>Starting System Faults</td><td class="mono">0.75</td><td class="mono">0.71</td><td class="mono">0.73</td><td class="mono">21</td></tr>
+                      <tr class="table-total"><td>Weighted Avg / Accuracy (90.0%)</td><td class="mono">0.90</td><td class="mono">0.90</td><td class="mono">0.8972</td><td class="mono">277</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Panel 4: COMP719 & COMP316 -->
+              <div class="fig-panel fig-panel-4">
+                <div class="plate-grid-2">
+                  <a href="#zoom-hc" class="plate">
+                    <img src="assets/comp719_hillclimb_convergence.png" alt="COMP719 Hill Climbing convergence from 550 to 140 unused seats" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 4.1</span> — Lab allocation hill climber (550 → 140 seats, 6.06 ms)</span>
+                  </a>
+                  <a href="#zoom-tabu" class="plate">
+                    <img src="assets/comp719_tsp_tabu.png" alt="50-City TSP Tabu Search tour convergence" loading="lazy" />
+                    <span class="plate-cap"><span class="mono">Fig. 4.2</span> — 50-city TSP Tabu Search tour (-22.92% cost)</span>
+                  </a>
+                </div>
+
+                <figure class="specimen-box">
+                  <figcaption class="specimen-label mono">COMP316 · Sample RoBERTa clinical entity extraction span markup</figcaption>
+                  <blockquote class="ner-sample">
+                    Patient presented with persistent
+                    <mark class="ent ent-sym">cough <span class="ent-tag">SIGN_SYMPTOM</span></mark>,
+                    <mark class="ent ent-sym">fever <span class="ent-tag">SIGN_SYMPTOM</span></mark>, and
+                    <mark class="ent ent-sym">shortness of breath <span class="ent-tag">SIGN_SYMPTOM</span></mark>.
+                    Ordered <mark class="ent ent-proc">chest X-ray <span class="ent-tag">DIAGNOSTIC_PROCEDURE</span></mark> confirming bacterial
+                    <mark class="ent ent-dis">pneumonia <span class="ent-tag">DISEASE_DISORDER</span></mark>; prescribed
+                    <mark class="ent ent-med">Azithromycin <span class="ent-tag">MEDICATION</span></mark> and
+                    <mark class="ent ent-med">Ibuprofen <span class="ent-tag">MEDICATION</span></mark>.
+                  </blockquote>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKGROUND -->
+      <section id="background" class="band">
+        <div class="section-grid">
+          <div class="section-rail">
+            <h2 class="rail-heading">Background</h2>
+            <p class="rail-note">Education, core toolchain, and verified certifications.</p>
+          </div>
+
+          <div class="section-body">
+            <div class="subblock">
+              <h3 class="subhead">Education</h3>
+              <ul class="clean-list">
+                <li class="split-row">
+                  <div>
+                    <strong>University of KwaZulu-Natal (UKZN)</strong> — Durban, South Africa
+                    <div class="muted-line">BSc (Honours) in Computer Science</div>
+                  </div>
+                  <span class="mono muted-date">2026 (results pending)</span>
+                </li>
+                <li class="split-row">
+                  <div>
+                    <strong>University of KwaZulu-Natal (UKZN)</strong> — Durban, South Africa
+                    <div class="muted-line">BSc in Computer Science &amp; Information Technology</div>
+                  </div>
+                  <span class="mono muted-date">2022 – 2025</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="subblock">
+              <h3 class="subhead">Technical Stack</h3>
+              <dl class="skill-dl">
+                <div>
+                  <dt>Languages</dt>
+                  <dd>Python, C++ (C++17 / Arduino Core), JavaScript, SQL (MySQL), HTML5, CSS3, C#, Bash</dd>
+                </div>
+                <div>
+                  <dt>ML &amp; Vision</dt>
+                  <dd>PyTorch (CUDA), TorchAudio, Scikit-Learn, NumPy, pandas, SciPy, BlazePose 3D, OpenCV, OpenSim, DTW, HOG, LBP, CLAHE</dd>
+                </div>
+                <div>
+                  <dt>LLMs &amp; NLP</dt>
+                  <dd>Hugging Face (Transformers, PEFT/LoRA, TRL, BitsAndBytes QLoRA), LLaMA-2, spaCy (RoBERTa), sklearn-crfsuite, hmmlearn, TextRank, NLTK</dd>
+                </div>
+                <div>
+                  <dt>Embedded &amp; Systems</dt>
+                  <dd>Espressif ESP32, MPU6050 IMU, Non-Blocking FSM, NVS Flash, PROGMEM, HTTP REST, FastAPI, WebSockets, Qt 6.7, OWL 2 / SPARQL, Git, Linux CLI</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="subblock">
+              <h3 class="subhead">Certifications</h3>
+              <ul class="clean-list cert-rows">
+                <li class="split-row">
+                  <span>TRREE Research Ethics, Modules 1 &amp; 3</span>
+                  <span class="mono muted-date">Jun 2026</span>
+                </li>
+                <li class="split-row">
+                  <a href="https://www.freecodecamp.org/certification/vspsfour/javascript-algorithms-and-data-structures" target="_blank" rel="noopener noreferrer" class="text-link">JavaScript Algorithms &amp; Data Structures — freeCodeCamp ↗</a>
+                  <span class="mono muted-date">Jan 2024</span>
+                </li>
+                <li class="split-row">
+                  <a href="https://www.freecodecamp.org/certification/vspsfour/scientific-computing-with-python-v7" target="_blank" rel="noopener noreferrer" class="text-link">Scientific Computing with Python (v7) — freeCodeCamp ↗</a>
+                  <span class="mono muted-date">Dec 2023</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="band">
+        <div class="section-grid">
+          <div class="section-rail">
+            <h2 class="rail-heading">Contact</h2>
+            <p class="rail-note">Open to local and international engineering roles.</p>
+          </div>
+
+          <div class="section-body">
+            <dl class="skill-dl contact-dl">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:vyasa.aiyer@gmail.com" class="text-link mono">vyasa.aiyer@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/VSPSFOUR" target="_blank" rel="noopener noreferrer" class="text-link mono">github.com/VSPSFOUR ↗</a></dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/vyasa-aiyer-488a93223/" target="_blank" rel="noopener noreferrer" class="text-link mono">linkedin.com/in/vyasa-aiyer-488a93223 ↗</a></dd>
+              </div>
+              <div>
+                <dt>Documents</dt>
+                <dd class="doc-links">
+                  <a href="cv/Vyasa_Aiyer_Curriculum_Vitae.pdf?v=3" download="Vyasa_Aiyer_Curriculum_Vitae.pdf" class="text-link">Curriculum Vitae (2-Page PDF) ↗</a>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <a href="cv/Vyasa_Aiyer_ATS_CV.pdf" download="Vyasa_Aiyer_ATS_CV.pdf" class="text-link">Single-Page ATS CV (PDF) ↗</a>
+                </dd>
+              </div>
+              <div>
+                <dt>References</dt>
+                <dd>
+                  Prof. Okuthe P. Kogeda (Research Supervisor, UKZN) — <a href="mailto:KogedaO@ukzn.ac.za" class="text-link mono">KogedaO@ukzn.ac.za</a><br />
+                  Josh Goodwin (Project Collaborator, UKZN) — <a href="mailto:222092144@stu.ukzn.ac.za" class="text-link mono">222092144@stu.ukzn.ac.za</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Privacy Note</dt>
+                <dd class="muted-line">Personal telephone digits and national ID numbers are omitted from public web hosting per POPIA minimization and provided privately upon request.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Vyasa Aiyer · KwaZulu-Natal, South Africa</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FIGURE LIGHTBOXES (:target) -->
+  <div id="zoom-roc" class="lightbox" role="dialog" aria-label="Figure 1.1 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp700_eval_roc_cm.png" alt="COMP700 ROC and Confusion Matrix" /><p class="lightbox-cap">Fig. 1.1 — Held-out ROC curve &amp; confusion matrix (81-clip feasibility set)</p></div></div>
+  <div id="zoom-dtw" class="lightbox" role="dialog" aria-label="Figure 1.2 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp700_dtw_deviations.png" alt="COMP700 DTW 7-Joint Deviations" /><p class="lightbox-cap">Fig. 1.2 — 7-joint DTW alignment against 440-stride ForceBody template</p></div></div>
+  <div id="zoom-ae" class="lightbox" role="dialog" aria-label="Figure 1.3 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp700_autoencoder_mse.png" alt="COMP700 Autoencoder MSE" /><p class="lightbox-cap">Fig. 1.3 — CNN-GRU Autoencoder training &amp; validation MSE across 30 epochs</p></div></div>
+  <div id="zoom-bars" class="lightbox" role="dialog" aria-label="Figure 1.4 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp700_joint_bars.png" alt="COMP700 Joint Angular Error Bars" /><p class="lightbox-cap">Fig. 1.4 — Per-joint Mean Absolute Angular Deviations</p></div></div>
+  <div id="zoom-genuine" class="lightbox" role="dialog" aria-label="Figure 2.1 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_live_genuine.png" alt="Genuine R100 Live Prediction" /><p class="lightbox-cap">Fig. 2.1 — Genuine R100 note accepted at 93.0% confidence</p></div></div>
+  <div id="zoom-rotated" class="lightbox" role="dialog" aria-label="Figure 2.2 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_live_rotated.png" alt="Rotated R200 Prediction" /><p class="lightbox-cap">Fig. 2.2 — Upside-down R200 note classified at 65.5% confidence</p></div></div>
+  <div id="zoom-monopoly" class="lightbox" role="dialog" aria-label="Figure 2.3 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_live_monopoly.png" alt="Monopoly 50 Rejection" /><p class="lightbox-cap">Fig. 2.3 — Play-money Monopoly 50 note flagged at 29.5% (&lt;50% gate)</p></div></div>
+  <div id="zoom-fake" class="lightbox" role="dialog" aria-label="Figure 2.4 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_live_fake.png" alt="Foreign Note Rejection" /><p class="lightbox-cap">Fig. 2.4 — Foreign note flagged at 38.0% below the 50% confidence gate</p></div></div>
+  <div id="zoom-prep" class="lightbox" role="dialog" aria-label="Figure 2.5 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_preprocess.png" alt="COMP702 CLAHE Preprocessing" /><p class="lightbox-cap">Fig. 2.5 — Original, Grayscale, CLAHE Normalization &amp; Gaussian Blur</p></div></div>
+  <div id="zoom-seg" class="lightbox" role="dialog" aria-label="Figure 2.6 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp702_segmentation.png" alt="COMP702 Otsu vs Canny Segmentation" /><p class="lightbox-cap">Fig. 2.6 — Otsu bimodal thresholding vs. Canny edge segmentation mask</p></div></div>
+  <div id="zoom-spec" class="lightbox" role="dialog" aria-label="Figure 3.1 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp703_spectrogram.png" alt="COMP703 Audio Mel-Spectrogram" /><p class="lightbox-cap">Fig. 3.1 — Stereo 64-bin Mel-Spectrogram input tensor</p></div></div>
+  <div id="zoom-hc" class="lightbox" role="dialog" aria-label="Figure 4.1 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp719_hillclimb_convergence.png" alt="COMP719 Hill Climbing Convergence" /><p class="lightbox-cap">Fig. 4.1 — 10/10 runs converging from 550 to 140 unused seats (6.06 ms)</p></div></div>
+  <div id="zoom-tabu" class="lightbox" role="dialog" aria-label="Figure 4.2 enlarged view"><a href="#figures" class="lightbox-backdrop" aria-label="Close figure"></a><div class="lightbox-dialog"><a href="#figures" class="lightbox-close mono">Close ×</a><img src="assets/comp719_tsp_tabu.png" alt="COMP719 50-City TSP Tabu Search" /><p class="lightbox-cap">Fig. 4.2 — 50-City TSP Tabu Search (-22.92% tour cost reduction)</p></div></div>
+</body>
+</html>
